@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from "react";
 import CopyButton from "./CopyButton.jsx";
 import MeteringTab from "./MeteringTab.jsx";
 import GovernanceTab from "./GovernanceTab.jsx";
+import { SITE_ASSETS } from "../data/siteAssets.js";
 import "./Pillars.css";
 
 const tabs = [
@@ -195,6 +196,13 @@ function CreditsPanel() {
         </article>
       </div>
 
+      <div className="credits-visual-assets" aria-label="Stigg credit usage visualizations">
+        <img className="credits-visual-dashboard" src={SITE_ASSETS.creditsDashboard} alt="Stigg credit usage dashboard" loading="lazy" />
+        <div className="credits-visual-details">
+          <img src={SITE_ASSETS.creditsUnderTheHood} alt="Stigg credits architecture diagram" loading="lazy" />
+          <img src={SITE_ASSETS.creditLedger} alt="Stigg immutable credit ledger visualization" loading="lazy" />
+        </div>
+      </div>
       <article className="credits-card credits-ledger-card">
         <div className="credits-ledger-heading"><span>Immutable activity ledger</span><small>APPEND-ONLY · {ledger.length} ENTRIES</small></div>
         <div className="credits-ledger-list" aria-live="polite">

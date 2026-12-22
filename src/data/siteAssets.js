@@ -4,6 +4,7 @@ export const SITE_ASSETS = {
   brandLogo:file("6b2a3ccb1ccd141050e3fc25_stigg-nav-logo.svg"),
   spreadGateway:file("6b1ba811f86756dbff23612c_nav-spread-ai-gateway-v3.webp"),
   navBlog:file("6a5cf22a4c8783adb43976fd_a73dea893b909ed909d9e4019282ef5e_Nav - Blog.jpg"),
+  navPartners:file("6b23ae897cbe928323b2cd0d_nav-partners-visual.svg"),
   miro:file("6a3162bd338869b1a0fe5a90_Miro.svg"),
   webflow:file("6a3162b9d645290cafb92342_Webflow.svg"),
   pagerduty:file("6a3162b98c0a3cf2c06f6ae2_PagerDuty.svg"),
