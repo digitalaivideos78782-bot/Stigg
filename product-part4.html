@@ -1,0 +1,88 @@
+<!-- Stigg Part 4: panels 03–05. Insert these three panel sections inside the existing #product tab panel container. Load product-part4.css and product-part4.js once. -->
+<section class="product-panel" id="panel-entitlements" role="tabpanel" aria-labelledby="tab-entitlements">
+  <section class="tab3-section" id="developers" aria-label="Entitlements and developer integration">
+    <div class="tab3-grid">
+      <article class="tab3-plan-card">
+        <div class="tab3-card-top"><div><span class="tab3-eyebrow">ACTIVE PLAN CONFIGURATION</span><h3 class="tab3-plan-name">plan-cortex-ai-pro</h3></div><span class="tab3-version"><i></i> v1 · Latest</span></div>
+        <div class="tab3-divider"></div><div class="tab3-table-heading"><span>ENTITLEMENT</span><span>CONFIGURATION</span></div>
+        <div class="tab3-entitlement-row"><span><i>✳</i> AI Messages</span><strong>1,000 / month</strong></div>
+        <div class="tab3-entitlement-row"><span><i>⌘</i> AI Tokens</span><strong>1,000,000 / month</strong></div>
+        <div class="tab3-entitlement-row"><span><i>▤</i> Context Window</span><strong>200,000 tokens</strong></div>
+        <div class="tab3-entitlement-row"><span><i>◇</i> Model Tier</span><strong>GPT-5.4 · Claude</strong></div>
+        <div class="tab3-entitlement-row"><span><i>↗</i> API Access</span><strong class="tab3-access">Access granted</strong></div>
+        <div class="tab3-plan-footer"><i></i> All entitlements synchronized <span>Just now</span></div>
+      </article>
+      <article class="tab3-ide">
+        <div class="tab3-ide-header"><div class="tab3-window-dots"><i></i><i></i><i></i></div><span>TS&nbsp; token-usage.ts</span><button type="button" class="tab3-copy-btn" id="tab3-copy-code">Copy Code</button></div>
+        <div class="tab3-code-wrap"><span class="tab3-code-language">TYPESCRIPT</span>
+<pre class="tab3-code" id="tab3-code-content"><code><span class="comment">// Initialize Stigg's usage runtime</span>
+<span class="kw">import</span> { Stigg } <span class="kw">from</span> <span class="str">'@stigg/node-server-sdk'</span>;
+
+<span class="kw">const</span> stigg = <span class="kw">new</span> Stigg({
+  apiKey: process.env.<span class="prop">STIGG_API_KEY</span>,
+});
+
+<span class="kw">export async function</span> <span class="fn">validateTokenUsage</span>(
+  customerId: <span class="type">string</span>,
+  requestedUsage: <span class="type">number</span>
+) {
+  <span class="kw">const</span> result = <span class="kw">await</span>
+    stigg.<span class="fn">getMeteredEntitlement</span>({
+      customerId,
+      featureId: <span class="str">'feature-cortex-ai-tokens'</span>,
+      requestedUsage,
+    });
+
+  <span class="kw">if</span> (!result.hasAccess) {
+    <span class="kw">return</span> {
+      status: <span class="num">402</span>,
+      error: <span class="str">'Insufficient AI credits'</span>,
+    };
+  }
+
+  <span class="kw">return</span> {
+    status: <span class="num">200</span>,
+    remaining: result.balance,
+  };
+}</code></pre>
+        </div><div class="tab3-ide-footer"><span><i></i> Runtime connected</span><span>UTF-8 · TypeScript</span></div>
+      </article>
+    </div>
+  </section>
+</section>
+
+<section class="product-panel" id="panel-metering" role="tabpanel" aria-labelledby="tab-metering">
+  <section class="tab4-section" aria-label="Real-time usage metering pipeline">
+    <div class="tab4-topbar"><span class="tab4-live"><i></i> LIVE INGESTION</span><div class="tab4-counter-wrap"><small>EVENT THROUGHPUT</small><strong id="tab4-counter">1,042,890</strong><span>events/sec</span></div><span class="tab4-operational"><i></i> Pipeline operational</span></div>
+    <div class="tab4-heading"><div><span class="tab4-eyebrow">HIGH-PERFORMANCE INFRASTRUCTURE</span><h3>From event to entitlement.</h3><p>Every AI interaction becomes an accurately metered, billable event.</p></div><span class="tab4-tag">5-STAGE PIPELINE</span></div>
+    <div class="tab4-pipeline">
+      <article class="tab4-node"><span class="tab4-icon purple">✳</span><small>01 / SOURCE</small><h4>AI Agents</h4><p>Usage generated</p><b>EVENT PRODUCED</b></article><span class="tab4-connector"></span>
+      <article class="tab4-node"><span class="tab4-icon blue">⇩</span><small>02 / RECEIVE</small><h4>Event Ingestion</h4><p>Stream collection</p><b>INGESTING</b></article><span class="tab4-connector"></span>
+      <article class="tab4-node"><span class="tab4-icon cyan">≋</span><small>03 / VALIDATE</small><h4>Deduplication</h4><p>Unique event IDs</p><b>IDEMPOTENT</b></article><span class="tab4-connector"></span>
+      <article class="tab4-node"><span class="tab4-icon green">▥</span><small>04 / COMPUTE</small><h4>Real-Time Aggregation</h4><p>Usage calculation</p><b>PROCESSING</b></article><span class="tab4-connector"></span>
+      <article class="tab4-node"><span class="tab4-icon amber">$</span><small>05 / SETTLE</small><h4>Credit Burndown</h4><p>Balance updated</p><b>BALANCE SYNCED</b></article>
+    </div>
+    <div class="tab4-stats"><article><i>✓</i><div><strong>Zero Data Loss</strong><p>Durable event processing</p></div></article><article><i>↻</i><div><strong>Idempotent Deduplication</strong><p>Exactly-once logical processing</p></div></article><article><i>⌘</i><div><strong>VPC / BYOC Ready</strong><p>Enterprise deployment options</p></div></article></div>
+  </section>
+</section>
+
+<section class="product-panel" id="panel-governance" role="tabpanel" aria-labelledby="tab-governance">
+  <section class="tab5-section" id="governance" aria-label="Organization spend governance">
+    <div class="tab5-heading"><div><span class="tab5-eyebrow">ORGANIZATION-WIDE GOVERNANCE</span><h3>Self-serve spend controls, enterprise-ready.</h3><p>Allocate budgets, enforce spending policies, and maintain financial control at every organizational level.</p></div><span class="tab5-active"><i></i> POLICY ENGINE ACTIVE</span></div>
+    <div class="tab5-layout">
+      <article class="tab5-tree-card"><div class="tab5-card-head"><div><small>RESOURCE HIERARCHY</small><h4>Budget allocation tree</h4></div><span>4 RESOURCES</span></div>
+        <div class="tab5-resource"><div class="tab5-org-icon">▦</div><div class="tab5-resource-body"><div><strong>Acme Corporation</strong><small>ORG</small></div><div class="tab5-budget"><span>250,000 allocated</span><b>68%</b></div><div class="tab5-track"><i style="width:68%"></i></div></div><em class="soft">Soft Limit</em></div>
+        <div class="tab5-branch"><div class="tab5-resource"><div class="tab5-dept-icon">⌘</div><div class="tab5-resource-body"><div><strong>Engineering</strong><small>DEPT</small></div><div class="tab5-budget"><span>120,000 allocated</span><b>74%</b></div><div class="tab5-track"><i class="danger" style="width:74%"></i></div></div><em class="hard">Hard Stop</em></div>
+          <div class="tab5-branch tab5-subbranch"><div class="tab5-resource"><div class="tab5-team-icon">✳</div><div class="tab5-resource-body"><div><strong>AI Platform Team</strong><small>TEAM</small></div><div class="tab5-budget"><span>50,000 allocated</span><b>89%</b></div><div class="tab5-track"><i class="danger" style="width:89%"></i></div></div><em class="hard">Hard Stop</em></div>
+          <div class="tab5-resource"><div class="tab5-team-icon">⌘</div><div class="tab5-resource-body"><div><strong>Backend Team</strong><small>TEAM</small></div><div class="tab5-budget"><span>40,000 allocated</span><b>42%</b></div><div class="tab5-track"><i style="width:42%"></i></div></div><em class="soft">Soft Limit</em></div></div>
+        </div>
+        <div class="tab5-tree-footer">✓ &nbsp; Budget policies inherited across resource hierarchy</div>
+      </article>
+      <aside class="tab5-alert-card"><div class="tab5-alert-head"><span>♧</span><div><small>AUTOMATED POLICIES</small><h4>Alert Rules</h4></div></div>
+        <div class="tab5-rule"><div><span>Warning Threshold</span><b class="warn-text">70%</b></div><div class="tab5-rule-track"><i style="width:70%"></i></div><small>● &nbsp; Notify Only</small></div>
+        <div class="tab5-rule"><div><span>Critical Budget Alert</span><b class="critical-text">90%</b></div><div class="tab5-rule-track"><i class="critical" style="width:90%"></i></div><small class="critical-text">● &nbsp; Hard Stop</small></div>
+        <p class="tab5-note">◇ &nbsp; Enforced automatically by Stigg Runtime</p>
+      </aside>
+    </div>
+  </section>
+</section>
