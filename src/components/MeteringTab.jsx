@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./MeteringTab.css";
+import { SITE_ASSETS } from "../data/siteAssets.js";
 
 const BASE_RATE = 1_042_890;
 const stages = [
@@ -69,7 +70,7 @@ export default function MeteringTab() {
         <figure className="metering-testimonial">
           <span className="metering-quote-mark" aria-hidden="true">“</span>
           <blockquote>Something new I said in our status meeting on entitlements today: ‘I think all things are possible through the power of Stigg’.</blockquote>
-          <figcaption><span className="metering-avatar">FJ</span><span className="metering-byline"><strong>Fischer Jemison</strong><small>Backend Software Engineer, PagerDuty</small></span><b className="metering-pagerduty">PagerDuty<span>●</span></b></figcaption>
+          <figcaption><img className="metering-avatar-image" src={SITE_ASSETS.fischerPortrait} alt="Fischer Jemison" loading="lazy" /><span className="metering-byline"><strong>Fischer Jemison</strong><small>Backend Software Engineer, PagerDuty</small></span><img className="metering-pagerduty-logo" src={SITE_ASSETS.pagerdutyTestimonial} alt="PagerDuty" loading="lazy" /></figcaption>
         </figure>
       </div>
     </section>

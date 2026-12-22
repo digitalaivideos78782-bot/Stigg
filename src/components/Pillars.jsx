@@ -1,5 +1,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import CopyButton from "./CopyButton.jsx";
+import MeteringTab from "./MeteringTab.jsx";
+import GovernanceTab from "./GovernanceTab.jsx";
 import "./Pillars.css";
 
 const tabs = [
@@ -269,14 +271,6 @@ function EntitlementsPanel() {
       </div>
     </section>
   );
-}
-
-function MeteringTab() {
-  return <section className="pillar-panel" role="tabpanel" id="panel-metering" aria-labelledby="tab-metering"><div className="pillar-placeholder"><strong>04 · Metering</strong><span>Import and render the dedicated MeteringTab component here in Part 3.</span></div></section>;
-}
-
-function GovernanceTab() {
-  return <section className="pillar-panel" role="tabpanel" id="panel-governance" aria-labelledby="tab-governance"><div className="pillar-placeholder"><strong>05 · Governance</strong><span>Import and render the dedicated GovernanceTab component here in Part 3.</span></div></section>;
 }
 
 export default function Pillars() {
