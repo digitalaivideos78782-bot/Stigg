@@ -1,5 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import CopyButton from "./CopyButton.jsx";
+import MeteringTab from "./MeteringTab.jsx";
+import GovernanceTab from "./GovernanceTab.jsx";
 
 const tabs = [
   { id: "enforcement", number: "01", title: "Enforcement" },
@@ -221,104 +223,6 @@ function EntitlementsPanel() {
   );
 }
 
-function MeteringPanel() {
-  const base = 1042890;
-  const [throughput, setThroughput] = useState(base);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const timer = window.setInterval(() => setThroughput(base + Math.floor(Math.random() * 1801) - 900), 850);
-    return () => window.clearInterval(timer);
-  }, []);
-  const stages = [
-    ["✳", "purple", "01 / SOURCE", "AI Agents", "Usage generated", "EVENT PRODUCED"],
-    ["⇩", "blue", "02 / RECEIVE", "Event Ingestion", "Stream collection", "INGESTING"],
-    ["≋", "cyan", "03 / VALIDATE", "Deduplication", "Unique event IDs", "IDEMPOTENT"],
-    ["▥", "green", "04 / COMPUTE", "Real-Time Aggregation", "Usage calculation", "PROCESSING"],
-    ["$", "amber", "05 / SETTLE", "Credit Burndown", "Balance updated", "BALANCE SYNCED"]
-  ];
-  return (
-    <section className="pillar-panel" role="tabpanel" id="panel-metering" aria-labelledby="tab-metering">
-      <div className="tab4-section" aria-label="Real-time usage metering pipeline">
-        <div className="tab4-topbar"><span className="tab4-live"><i /> LIVE INGESTION</span>
-          <div className="tab4-counter-wrap"><small>EVENT THROUGHPUT</small><strong>{throughput.toLocaleString("en-US")}</strong><span>events/sec</span></div>
-          <span className="tab4-operational"><i /> Pipeline operational</span>
-        </div>
-        <div className="tab4-heading"><div><span className="tab4-eyebrow">HIGH-PERFORMANCE INFRASTRUCTURE</span>
-          <h3>From event to entitlement.</h3><p>Every AI interaction becomes an accurately metered, billable event.</p></div><span className="tab4-tag">5-STAGE PIPELINE</span>
-        </div>
-        <div className="tab4-pipeline">
-          {stages.map(([icon, color, stage, title, description, state], index) => (
-            <React.Fragment key={stage}>
-              <article className="tab4-node"><span className={"tab4-icon " + color}>{icon}</span><small>{stage}</small><h4>{title}</h4><p>{description}</p><b>{state}</b></article>
-              {index < stages.length - 1 ? <span className="tab4-connector" aria-hidden="true" /> : null}
-            </React.Fragment>
-          ))}
-        </div>
-        <div className="tab4-stats">
-          <article><i>✓</i><div><strong>Zero Data Loss</strong><p>Durable event processing</p></div></article>
-          <article><i>↻</i><div><strong>Idempotent Deduplication</strong><p>Exactly-once logical processing</p></div></article>
-          <article><i>⌘</i><div><strong>VPC / BYOC Ready</strong><p>Enterprise deployment options</p></div></article>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Resource({ item, user = false }) {
-  return (
-    <div className={"tab5-resource" + (user ? " user-resource" : "")}>
-      <div className={item.className}>{item.icon}</div>
-      <div className="tab5-resource-body">
-        <div><strong>{item.name}</strong><small>{item.type}</small></div>
-        <div className="tab5-budget"><span>{item.amount}</span><b>{item.percent}%</b></div>
-        <div className="tab5-track"><i className={item.danger ? "danger" : ""} style={{ width: item.percent + "%" }} /></div>
-      </div>
-      <em className={item.policy === "Hard Stop" ? "hard" : "soft"}>{item.policy}</em>
-    </div>
-  );
-}
-
-function GovernancePanel() {
-  const resources = [
-    { name: "Acme Corporation", type: "ORG", amount: "250,000 allocated", percent: 68, policy: "Soft Limit", className: "tab5-org-icon", icon: "▦" },
-    { name: "Engineering", type: "DEPT", amount: "120,000 allocated", percent: 74, policy: "Hard Stop", className: "tab5-dept-icon", icon: "⌘", danger: true },
-    { name: "AI Platform Team", type: "TEAM", amount: "50,000 allocated", percent: 89, policy: "Hard Stop", className: "tab5-team-icon", icon: "✳", danger: true },
-    { name: "Inference Agent", type: "USER", amount: "18,000 allocated", percent: 63, policy: "Soft Limit", className: "tab5-team-icon", icon: "♙" },
-    { name: "Backend Team", type: "TEAM", amount: "40,000 allocated", percent: 42, policy: "Soft Limit", className: "tab5-team-icon", icon: "⌘" }
-  ];
-  return (
-    <section className="pillar-panel" role="tabpanel" id="panel-governance" aria-labelledby="tab-governance">
-      <section className="tab5-section" aria-label="Organization spend governance">
-        <div className="tab5-heading"><div><span className="tab5-eyebrow">ORGANIZATION-WIDE GOVERNANCE</span>
-          <h3>Self-serve spend controls, enterprise-ready.</h3><p>Allocate budgets, enforce spending policies, and maintain financial control at every organizational level.</p></div>
-          <span className="tab5-active"><i /> POLICY ENGINE ACTIVE</span>
-        </div>
-        <div className="tab5-layout">
-          <article className="tab5-tree-card">
-            <div className="tab5-card-head"><div><small>RESOURCE HIERARCHY</small><h4>Budget allocation tree</h4></div><span>5 RESOURCES</span></div>
-            <Resource item={resources[0]} />
-            <div className="tab5-branch">
-              <Resource item={resources[1]} />
-              <div className="tab5-branch tab5-subbranch">
-                <Resource item={resources[2]} />
-                <div className="tab5-branch tab5-subbranch"><Resource item={resources[3]} user /></div>
-                <Resource item={resources[4]} />
-              </div>
-            </div>
-            <div className="tab5-tree-footer">✓ &nbsp; Budget policies inherited across resource hierarchy</div>
-          </article>
-          <aside className="tab5-alert-card">
-            <div className="tab5-alert-head"><span>♧</span><div><small>AUTOMATED POLICIES</small><h4>Alert Rules</h4></div></div>
-            <div className="tab5-rule"><div><span>Warning Threshold</span><b className="warn-text">70%</b></div><div className="tab5-rule-track"><i style={{ width: "70%" }} /></div><small>● &nbsp; Notify Only</small></div>
-            <div className="tab5-rule"><div><span>Critical Budget Alert</span><b className="critical-text">90%</b></div><div className="tab5-rule-track"><i className="critical" style={{ width: "90%" }} /></div><small className="critical-text">● &nbsp; Hard Stop</small></div>
-            <p className="tab5-note">◇ &nbsp; Enforced automatically by Stigg Runtime</p>
-          </aside>
-        </div>
-      </section>
-    </section>
-  );
-}
-
 export default function Pillars() {
   const [activeTab, setActiveTab] = useState("enforcement");
   const tabsRef = useRef([]);
@@ -337,8 +241,8 @@ export default function Pillars() {
     enforcement: <EnforcementPanel />,
     credits: <CreditsPanel />,
     entitlements: <EntitlementsPanel />,
-    metering: <MeteringPanel />,
-    governance: <GovernancePanel />
+    metering: <MeteringTab />,
+    governance: <GovernanceTab />
   };
   return (
     <section className="marketing-section" id="product">
