@@ -162,7 +162,7 @@ function EntitlementsPanel() {
   return (
     <section className="pillar-panel" role="tabpanel" id="panel-entitlements" aria-labelledby="tab-entitlements">
       <PanelHeading kicker="ENTITLEMENTS AS CODE" title="Entitlements, defined in code" copy="Ship flexible plans and feature access without hardcoding billing logic into your app." status="SDK READY" />
-      <div className="tab3-section" id="developers" aria-label="Entitlements and developer integration">
+      <div className="tab3-section" aria-label="Entitlements and developer integration">
         <div className="tab3-grid">
           <article className="tab3-plan-card">
             <div className="tab3-card-top">
@@ -342,7 +342,7 @@ export default function Pillars() {
   };
   return (
     <section className="marketing-section" id="product">
-      <div className="section-container">
+      <div className="section-container" id="developers">
         <div className="section-heading scroll-reveal"><span className="section-kicker">THE STIGG RUNTIME</span>
           <h2>One runtime. <span>Five primitives.</span></h2>
           <p>Stigg sits in the request path, turning product policy into real-time decisions. Explore the primitives behind a safer, more predictable AI business.</p>

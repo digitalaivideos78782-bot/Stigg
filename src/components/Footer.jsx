@@ -17,7 +17,7 @@ const columns = [
   { title: "Resources", links: [
     ["Blog", "https://www.stigg.io/blog"], ["Customers", "https://www.stigg.io/customers"],
     ["Pricing", "https://www.stigg.io/pricing"], ["Terms of Use", "https://www.stigg.io/terms"],
-    ["Privacy Policy", "https://www.stigg.io/privacy"]
+    ["Privacy Policy", "https://www.stigg.io/privacy"], ["Security", "https://trust.stigg.io/"]
   ]}
 ];
 function LogoMark() {
@@ -45,12 +45,6 @@ export default function Footer() {
               {column.links.map(([label, href]) => <a href={href} key={label} target="_blank" rel="noopener noreferrer">{label}</a>)}
             </nav>
           ))}
-          <nav className="footer-link-column footer-legal" aria-label="Legal">
-            <h3>Legal</h3>
-            <a href="https://www.stigg.io/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-            <a href="https://www.stigg.io/terms" target="_blank" rel="noopener noreferrer">Terms of Use</a>
-            <a href="https://trust.stigg.io/" target="_blank" rel="noopener noreferrer">Security</a>
-          </nav>
         </div>
         <div className="footer-bottom">
           <p className="footer-copyright">© 2026 Stigg. All rights reserved.</p>
