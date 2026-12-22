@@ -272,11 +272,11 @@ function EntitlementsPanel() {
 }
 
 function MeteringTab() {
-  return <div className="pillar-placeholder"><strong>04 · Metering</strong><span>MeteringTab component will be connected in Part 3.</span></div>;
+  return <section className="pillar-panel" role="tabpanel" id="panel-metering" aria-labelledby="tab-metering"><div className="pillar-placeholder"><strong>04 · Metering</strong><span>Import and render the dedicated MeteringTab component here in Part 3.</span></div></section>;
 }
 
 function GovernanceTab() {
-  return <div className="pillar-placeholder"><strong>05 · Governance</strong><span>GovernanceTab component will be connected in Part 3.</span></div>;
+  return <section className="pillar-panel" role="tabpanel" id="panel-governance" aria-labelledby="tab-governance"><div className="pillar-placeholder"><strong>05 · Governance</strong><span>Import and render the dedicated GovernanceTab component here in Part 3.</span></div></section>;
 }
 
 export default function Pillars() {
