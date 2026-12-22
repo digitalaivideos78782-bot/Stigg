@@ -23,7 +23,7 @@ export const SITE_ASSETS = {
   utkarshPortrait:file("6a34052035d430c97e5851f8_Utkarsh Sengar.avif"),
   webflowTestimonial:file("6a340569598769fb6537198d_Webflow.avif"),
   pagerdutyTestimonial:file("6a33f9b3945453b100e682f5_PagerDuty.avif"),
-  creditsDashboard:file("6a3804a7077774be03932d11_terminal-credits-bg-p-500.avif"),
+  creditsDashboard:file("6a3804a7077774be03932d11_terminal-credits-bg.avif"),
   creditsUnderTheHood:file("6a381e81f4de5440d043a668_Credits - under the hood bg.svg"),
   creditLedger:file("6a42c7e0f124d5c6c57e7d5e_credit-hidden-img.svg"),
   cloudApi:file("6a3410352084a1e1ff357f8b_Cloud API.avif"),

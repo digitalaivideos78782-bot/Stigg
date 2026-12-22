@@ -12,5 +12,5 @@ export default function Deployment(){return <section className="marketing-sectio
   <h3>{option.name}</h3><p>{option.description}</p><div className="deploy-detail"><span className="deploy-detail-dot"/>{option.detail}</div>
   <ul>{option.features.map((feature)=><li key={feature}><span>✓</span>{feature}</li>)}</ul>
   {option.featured&&<span className="deploy-featured-note">YOUR VPC. FULLY METERED.</span>}
- </article>)}</div><div className="deployment-docs"><a href="https://docs.stigg.io/api-and-sdks/integration/overview" target="_blank" rel="noreferrer">Read the deployment docs ↗</a></div>
+ </article>)}</div><div className="deployment-docs"><a href="https://docs.stigg.io/" target="_blank" rel="noreferrer">Read the deployment docs ↗</a></div>
 </div></section>}
