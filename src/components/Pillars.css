@@ -200,7 +200,7 @@
 
 /* Tab 02 — token wallet, spend breakdown, append-only activity and proof points. */
 .pillars-section .credits-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
-.pillars-section .credits-card { min-width: 0; padding: 17px; border: 1px solid var(--border-subtle); border-radius: 10px; background: rgba(5,7,12,.72); }
+.pillars-section .credits-card { min-width: 0; padding: 17px; border: 1px solid var(--border-subtle); border-radius: 10px; background: linear-gradient(145deg, var(--bg-surface-elevated), var(--bg-surface)); }
 .pillars-section .credits-card-kicker { color: #8995a8; font: 8px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
 .pillars-section .credits-total { margin: 9px 0 3px; color: var(--text-primary); font: 650 clamp(27px,3.3vw,38px)/1.15 var(--font-mono); letter-spacing: -.065em; font-variant-numeric: tabular-nums; }
 .pillars-section .credits-total small { color: #a78bfa; font-size: 12px; letter-spacing: 0; }
@@ -322,3 +322,11 @@
 @media (prefers-reduced-motion: reduce) {
   .pillars-section .pillar-tab,.pillars-section .pillar-switch::after,.pillars-section .credits-progress span,.pillars-section .credits-source-track span { transition: none !important; }
 }
+
+/* Semantic status accents and shared typography tokens. */
+.pillars-section .enforcement-gate.is-blocked .enforcement-gate-state,.pillars-section .enforcement-result.is-blocked { color: var(--accent-red); }
+.pillars-section .credits-feature { font-family: var(--font-sans); }
+.pillars-section .credits-source-track span.purple { background: linear-gradient(90deg,var(--accent-purple),#a78bfa); }
+.pillars-section .credits-source-track span.blue { background: linear-gradient(90deg,var(--accent-blue),#60a5fa); }
+.pillars-section .credits-source-track span.green { background: linear-gradient(90deg,var(--accent-green),#6ee7b7); }
+.pillars-section .credits-feature:nth-child(3) strong { color: var(--accent-amber); }
