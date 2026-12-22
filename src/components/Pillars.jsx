@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import CopyButton from "./CopyButton.jsx";
 import "./Pillars.css";
 
@@ -122,6 +122,8 @@ function CreditsPanel() {
   const [spend, setSpend] = useState(INITIAL_SPEND);
   const [ledger, setLedger] = useState(initialLedger);
   const [deductions, setDeductions] = useState(0);
+  const ledgerSequence = useRef(0);
+  const nextLedgerId = () => "ledger-" + (++ledgerSequence.current);
   const sources = [
     { name: "AI compute", base: 7440, color: "purple" },
     { name: "Templates", base: 3995, color: "blue" },
@@ -139,7 +141,7 @@ function CreditsPanel() {
   function simulateDeduction() {
     const next = spend + DEDUCTION;
     const entry = {
-      id: "deduction-" + (deductions + 1),
+      id: nextLedgerId(),
       description: "Simulated token deduction",
       type: "DEBIT",
       amount: -DEDUCTION
@@ -153,7 +155,7 @@ function CreditsPanel() {
     const delta = spend - INITIAL_SPEND;
     if (delta > 0) {
       setLedger((current) => [{
-        id: "reset-" + (deductions + 1),
+        id: nextLedgerId(),
         description: "Simulation reset · audit adjustment",
         type: "CREDIT",
         amount: delta
