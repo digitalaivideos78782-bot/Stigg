@@ -608,3 +608,6 @@ body {
   .nav-mobile-drawer .nav-mobile-actions a { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 10px; border: 1px solid var(--border-subtle); border-radius: 8px; }
   .nav-mobile-drawer .nav-mobile-actions .nav-cta { border-color: #a78bfa70; background: linear-gradient(110deg,#7c3aed,#4f46e5); color: #fff; }
 }
+
+/* Keep ambient body glows visible through the application canvas. */
+.app-shell { background: transparent; }
