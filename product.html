@@ -1,0 +1,323 @@
+<!-- STIGG PART 3 — PRODUCT / FIVE-PILLAR ARCHITECTURE
+     Drop this section into the main page at <!-- SLOT: PILLARS -->.
+     Styles and behavior are scoped to #product / pillar-*.
+-->
+<section id="product" class="pillar-section" aria-labelledby="pillar-heading">
+  <div class="pillar-container">
+    <header class="pillar-header">
+      <p class="pillar-eyebrow"><span></span> THE USAGE RUNTIME</p>
+      <h2 class="pillar-heading" id="pillar-heading">Five layers of control.<br><span>One millisecond decision.</span></h2>
+      <p class="pillar-intro">Every AI request passes through one intelligent usage runtime. Enforce access, control spend, and preserve financial integrity without slowing your product down.</p>
+    </header>
+
+    <div class="pillar-tabs" role="tablist" aria-label="Five product pillars">
+      <button class="pillar-tab is-active" type="button" role="tab" id="pillar-tab-enforcement" aria-controls="pillar-panel-enforcement" aria-selected="true" data-tab="enforcement"><span>01</span> Enforcement</button>
+      <button class="pillar-tab" type="button" role="tab" id="pillar-tab-credits" aria-controls="pillar-panel-credits" aria-selected="false" data-tab="credits"><span>02</span> Credits</button>
+      <button class="pillar-tab" type="button" role="tab" id="pillar-tab-entitlements" aria-controls="pillar-panel-entitlements" aria-selected="false" data-tab="entitlements"><span>03</span> Entitlements</button>
+      <button class="pillar-tab" type="button" role="tab" id="pillar-tab-metering" aria-controls="pillar-panel-metering" aria-selected="false" data-tab="metering"><span>04</span> Metering</button>
+      <button class="pillar-tab" type="button" role="tab" id="pillar-tab-governance" aria-controls="pillar-panel-governance" aria-selected="false" data-tab="governance"><span>05</span> Governance</button>
+    </div>
+
+    <section class="pillar-panel is-active" id="pillar-panel-enforcement" role="tabpanel" aria-labelledby="pillar-tab-enforcement" data-panel="enforcement">
+      <div class="pillar-grid">
+        <div class="pillar-copy">
+          <p class="pillar-kicker"><i></i> REQUEST VALIDATION</p>
+          <h3>Real-time Enforcement <em>(&lt;10ms)</em></h3>
+          <p class="pillar-description">Evaluate every incoming AI request against live credits, model entitlements, and organizational spending limits before execution.</p>
+
+          <div class="pillar-request-card">
+            <div class="pillar-card-head"><span>REQUEST PARAMETERS</span><b class="pillar-live"><i></i> LIVE</b></div>
+            <div class="pillar-request-meta">
+              <div><small>MODEL</small><strong>gpt-5.4</strong></div>
+              <div><small>PROJECT</small><strong>production-api</strong></div>
+              <div><small>REQUEST ID</small><strong>req_8f29a1</strong></div>
+            </div>
+            <div class="pillar-rule-head"><span>ENFORCEMENT RULES</span><small>03 RULES</small></div>
+            <label class="pillar-toggle">
+              <span><strong>Sufficient Credit Balance</strong><small>Verify available wallet credits</small></span>
+              <input type="checkbox" data-rule="credits" checked><i aria-hidden="true"></i>
+            </label>
+            <label class="pillar-toggle">
+              <span><strong>Entitled to "gpt-5.4" Model</strong><small>Validate model-level permissions</small></span>
+              <input type="checkbox" data-rule="model" checked><i aria-hidden="true"></i>
+            </label>
+            <label class="pillar-toggle">
+              <span><strong>Within Team Monthly Budget</strong><small>Check organizational hard spending cap</small></span>
+              <input type="checkbox" data-rule="budget" checked><i aria-hidden="true"></i>
+            </label>
+          </div>
+          <p class="pillar-security-note"><span>✳</span> Enforcement happens before model execution. No unauthorized usage. No unexpected overdrafts.</p>
+        </div>
+
+        <div class="pillar-console" aria-live="polite">
+          <div class="pillar-console-bar"><div class="pillar-window-dots"><i></i><i></i><i></i></div><span>stigg-runtime / enforcement</span><b><i></i> LIVE SIMULATION</b></div>
+          <div class="pillar-console-content">
+            <div class="pillar-console-label"><span>DECISION ENGINE</span><span>REAL-TIME</span></div>
+            <div class="pillar-status is-allowed" data-enforcement-status>
+              <div class="pillar-status-main"><span class="pillar-status-icon" data-status-icon>✓</span><div><strong data-status-title>200 OK</strong><small data-status-subtitle>REQUEST ALLOWED</small></div></div>
+              <strong class="pillar-latency" data-status-latency>6.2ms</strong>
+            </div>
+            <div class="pillar-tags" data-status-tags><span>✓ ZERO OVERDRAFT</span><span>ATOMIC DECISION</span></div>
+            <div class="pillar-json-head"><span>RESPONSE PAYLOAD</span><b>JSON</b></div>
+            <pre class="pillar-json"><code data-json-output>{
+  "status": "allowed",
+  "http_status": 200,
+  "request_id": "req_8f29a1",
+  "model": "gpt-5.4",
+  "decision": "ALLOW",
+  "credits": { "sufficient": true, "overdraft": false },
+  "entitlement": { "model_access": true },
+  "budget": { "within_limit": true },
+  "latency_ms": 6.2
+}</code></pre>
+            <div class="pillar-console-foot"><span><i></i> RUNTIME CONNECTED</span><span>EDGE REGION: US-EAST-1</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillar-panel" id="pillar-panel-credits" role="tabpanel" aria-labelledby="pillar-tab-credits" data-panel="credits" hidden>
+      <div class="pillar-grid pillar-credit-grid">
+        <div class="pillar-copy">
+          <p class="pillar-kicker"><i></i> FINANCIAL INFRASTRUCTURE</p>
+          <h3>Financial-grade <span>credit infrastructure.</span></h3>
+          <p class="pillar-description">A complete financial foundation for AI consumption. Track every token, maintain transaction integrity, and deliver predictable billing at scale.</p>
+          <div class="pillar-feature-list">
+            <div><b>✓</b><span><strong>Double-entry integrity</strong><small>Every credit movement is accounted for.</small></span></div>
+            <div><b>✓</b><span><strong>Real-time balance (&lt;10ms)</strong><small>Accurate balances during live consumption.</small></span></div>
+            <div><b>✓</b><span><strong>ASC 606 immutable ledger</strong><small>Auditable transaction history and traceability.</small></span></div>
+          </div>
+          <div class="pillar-wallet-actions"><button class="pillar-deduct" type="button" data-deduct>− &nbsp; Simulate 500 Token Deduction <span>↗</span></button><button class="pillar-reset" type="button" data-reset>Reset</button></div>
+          <p class="pillar-demo-note">✳ Interactive wallet simulation. No real transactions.</p>
+        </div>
+
+        <div class="pillar-wallet">
+          <div class="pillar-wallet-top"><div><strong><i></i> PRODUCTION WALLET</strong><small>WALLET / ORG_8F29A1</small></div><b>✓ VERIFIED</b></div>
+          <div class="pillar-balance">
+            <small>REMAINING BALANCE</small>
+            <div><strong data-balance>20,000</strong><span>AI TOKENS</span></div>
+            <p><span>Available credits</span><b data-balance-percent>58.5% remaining</b></p>
+            <div class="pillar-progress"><i data-progress></i></div>
+          </div>
+          <div class="pillar-wallet-stats">
+            <div><small>TOTAL SPEND</small><strong data-spend>14,166</strong><span>AI Tokens</span></div>
+            <div><small>TRANSACTIONS</small><strong data-transactions>1,284</strong><span>Recorded events</span></div>
+          </div>
+          <div class="pillar-breakdown">
+            <div class="pillar-subhead"><strong>Usage breakdown</strong><small>BY CATEGORY</small></div>
+            <div class="pillar-break-row"><p><i class="pillar-purple"></i>AI Compute <b data-ai-compute>7,440</b></p><div><i data-ai-bar></i></div></div>
+            <div class="pillar-break-row"><p><i class="pillar-blue"></i>Templates <b>3,995</b></p><div><i style="width:53.7%"></i></div></div>
+            <div class="pillar-break-row"><p><i class="pillar-green"></i>Analytics <b>2,731</b></p><div><i style="width:36.7%"></i></div></div>
+          </div>
+          <div class="pillar-ledger">
+            <div class="pillar-subhead"><strong>Immutable ledger</strong><small class="pillar-ledger-live"><i></i> LIVE</small></div>
+            <div class="pillar-table-scroll"><table><thead><tr><th>EVENT</th><th>DESCRIPTION</th><th>AMOUNT</th></tr></thead><tbody data-ledger>
+              <tr><td>evt_9f2a</td><td>gpt-5.4 inference</td><td>−240</td></tr>
+              <tr><td>evt_9f29</td><td>gpt-5.4 inference</td><td>−180</td></tr>
+              <tr><td>evt_9f28</td><td>Template generation</td><td>−125</td></tr>
+              <tr><td>evt_9f27</td><td>Analytics query</td><td>−86</td></tr>
+            </tbody></table></div>
+            <div class="pillar-ledger-foot"><span>SHA-256 AUDIT TRAIL</span><span>APPEND-ONLY RECORDS</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillar-panel" id="pillar-panel-entitlements" role="tabpanel" aria-labelledby="pillar-tab-entitlements" data-panel="entitlements" hidden>
+      <!-- SLOT: TAB_ENTITLEMENTS -->
+    </section>
+    <section class="pillar-panel" id="pillar-panel-metering" role="tabpanel" aria-labelledby="pillar-tab-metering" data-panel="metering" hidden>
+      <!-- SLOT: TAB_METERING -->
+    </section>
+    <section class="pillar-panel" id="pillar-panel-governance" role="tabpanel" aria-labelledby="pillar-tab-governance" data-panel="governance" hidden>
+      <!-- SLOT: TAB_GOVERNANCE -->
+    </section>
+  </div>
+</section>
+
+<style>
+.pillar-section{position:relative;isolation:isolate;overflow:hidden;padding:112px 24px;background:var(--bg-main,#06070a);color:var(--text-primary,#f8fafc);font-family:var(--font-sans,'Inter'),sans-serif}
+.pillar-section:before{position:absolute;z-index:-1;top:0;left:50%;width:min(1000px,100%);height:520px;content:"";transform:translateX(-50%);background:radial-gradient(ellipse at 50% 20%,rgba(124,58,237,.12),transparent 68%);pointer-events:none}
+.pillar-section *{box-sizing:border-box}.pillar-container{max-width:1200px;margin:auto}.pillar-header{max-width:780px;margin:0 auto 48px;text-align:center}
+.pillar-eyebrow,.pillar-kicker{display:flex;align-items:center;justify-content:center;gap:9px;color:#c4b5fd;font:700 10px/1.4 var(--font-mono,'JetBrains Mono'),monospace;letter-spacing:.15em}
+.pillar-eyebrow span,.pillar-kicker i{width:7px;height:7px;border-radius:50%;background:#8b5cf6;box-shadow:0 0 13px #7c3aed}
+.pillar-heading{margin:18px 0;color:var(--text-primary);font-size:clamp(36px,5vw,58px);font-weight:750;letter-spacing:-.055em;line-height:1.08}.pillar-heading span{color:transparent;background:linear-gradient(100deg,#c4b5fd,#60a5fa);background-clip:text;-webkit-background-clip:text}
+.pillar-intro{max-width:660px;margin:18px auto 0;color:var(--text-secondary);font-size:15px;line-height:1.8}
+.pillar-tabs{display:flex;justify-content:center;gap:7px;width:max-content;max-width:100%;margin:0 auto 58px;padding:7px;border:1px solid var(--border-subtle);border-radius:13px;background:rgba(12,14,20,.86);overflow-x:auto;scrollbar-width:none}.pillar-tabs::-webkit-scrollbar{display:none}
+.pillar-tab{display:flex;align-items:center;gap:9px;flex:0 0 auto;padding:13px 16px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text-secondary);font:650 12px var(--font-sans,'Inter'),sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+.pillar-tab>span{color:#64748b;font:10px var(--font-mono,'JetBrains Mono'),monospace}.pillar-tab:hover{color:white;background:rgba(255,255,255,.04)}
+.pillar-tab.is-active{color:white;border-color:rgba(124,58,237,.65);background:linear-gradient(120deg,rgba(124,58,237,.2),rgba(37,99,235,.13));box-shadow:0 0 20px rgba(124,58,237,.13),inset 0 1px rgba(255,255,255,.06)}.pillar-tab.is-active>span{color:#c4b5fd}
+.pillar-panel[hidden]{display:none}.pillar-panel.is-active{display:block;animation:pillar-enter .32s ease both}@keyframes pillar-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.pillar-grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:58px}.pillar-copy{min-width:0}.pillar-kicker{justify-content:flex-start;margin:0 0 21px}.pillar-kicker i{width:20px;height:1px;border-radius:0;box-shadow:none}
+.pillar-copy h3{margin:0;color:var(--text-primary);font-size:clamp(30px,3.4vw,42px);font-weight:750;letter-spacing:-.05em;line-height:1.14}.pillar-copy h3 em{color:#34d399;font-size:.65em;font-style:normal;white-space:nowrap}.pillar-copy h3 span{display:block;color:#a78bfa}
+.pillar-description{max-width:460px;margin:19px 0 27px;color:var(--text-secondary);font-size:14px;line-height:1.85}
+.pillar-request-card{padding:21px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-surface)}.pillar-card-head,.pillar-rule-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#64748b;font:750 9px var(--font-mono,'JetBrains Mono'),monospace;letter-spacing:.1em}
+.pillar-live{display:flex;align-items:center;gap:7px;color:#34d399;font-size:9px}.pillar-live i,.pillar-console-bar>b i,.pillar-ledger-live i{width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 10px #10b981}
+.pillar-request-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:21px 0;border-bottom:1px solid var(--border-subtle)}.pillar-request-meta small,.pillar-request-meta strong{display:block}.pillar-request-meta small{margin-bottom:7px;color:#64748b;font-size:8px}.pillar-request-meta strong{color:#cbd5e1;font:10px var(--font-mono,'JetBrains Mono'),monospace;overflow-wrap:anywhere}
+.pillar-rule-head{padding:20px 0 5px}.pillar-rule-head small{font-size:8px}.pillar-toggle{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.045);cursor:pointer}.pillar-toggle:last-child{padding-bottom:2px;border:0}.pillar-toggle span strong,.pillar-toggle span small{display:block}.pillar-toggle span strong{color:#e2e8f0;font-size:11px;font-weight:650}.pillar-toggle span small{margin-top:5px;color:#64748b;font-size:10px}
+.pillar-toggle input{position:absolute;width:1px;height:1px;opacity:0}.pillar-toggle>i{position:relative;flex:0 0 37px;width:37px;height:21px;border-radius:20px;background:#293141;transition:background .2s}.pillar-toggle>i:after{position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#94a3b8;content:"";transition:transform .2s,background .2s}.pillar-toggle input:checked+i{background:rgba(124,58,237,.8)}.pillar-toggle input:checked+i:after{transform:translateX(16px);background:#fff}.pillar-toggle input:focus-visible+i{outline:2px solid #a78bfa;outline-offset:4px}
+.pillar-security-note{display:flex;gap:9px;margin:17px 0 0;color:#64748b;font-size:10px;line-height:1.7}.pillar-security-note span{color:#a78bfa}
+.pillar-console{min-width:0;overflow:hidden;border:1px solid rgba(148,163,184,.17);border-radius:13px;background:#090c12;box-shadow:0 25px 70px rgba(0,0,0,.28)}.pillar-console-bar{display:flex;align-items:center;gap:12px;padding:16px 19px;border-bottom:1px solid var(--border-subtle);color:#94a3b8;font:10px var(--font-mono,'JetBrains Mono'),monospace}.pillar-console-bar>b{display:flex;align-items:center;gap:7px;margin-left:auto;color:#64748b;font-size:8px;white-space:nowrap}
+.pillar-window-dots{display:flex;gap:5px}.pillar-window-dots i{width:7px;height:7px;border-radius:50%;background:#ef4444}.pillar-window-dots i:nth-child(2){background:#f59e0b}.pillar-window-dots i:nth-child(3){background:#10b981}
+.pillar-console-content{padding:24px}.pillar-console-label,.pillar-json-head{display:flex;justify-content:space-between;margin-bottom:14px;color:#64748b;font:700 9px var(--font-mono,'JetBrains Mono'),monospace;letter-spacing:.1em}
+.pillar-status{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;border:1px solid rgba(16,185,129,.3);border-radius:9px;background:rgba(16,185,129,.065);transition:background .2s,border-color .2s}.pillar-status.is-blocked{border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.07)}
+.pillar-status-main{display:flex;align-items:center;gap:11px}.pillar-status-icon{display:grid;place-items:center;width:29px;height:29px;border-radius:7px;background:rgba(16,185,129,.15);color:#34d399;font-size:15px}.is-blocked .pillar-status-icon{background:rgba(239,68,68,.15);color:#f87171}
+.pillar-status-main strong,.pillar-status-main small{display:block}.pillar-status-main strong{color:#34d399;font:700 13px var(--font-mono,'JetBrains Mono'),monospace}.is-blocked .pillar-status-main strong{color:#f87171}.pillar-status-main small{margin-top:4px;color:#94a3b8;font-size:8px;letter-spacing:.08em}.pillar-latency{color:#34d399;font:12px var(--font-mono,'JetBrains Mono'),monospace}.is-blocked .pillar-latency{color:#f87171}
+.pillar-tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 25px}.pillar-tags span{padding:6px 8px;border:1px solid rgba(16,185,129,.2);border-radius:5px;color:#34d399;font:8px var(--font-mono,'JetBrains Mono'),monospace}.pillar-status.is-blocked~.pillar-tags span{border-color:rgba(239,68,68,.25);color:#f87171}
+.pillar-json-head b{color:#a78bfa}.pillar-json{min-height:230px;margin:0;padding:18px;overflow:auto;border:1px solid rgba(255,255,255,.06);border-radius:8px;background:#06080d;color:#a5b4fc;font:10px/1.9 var(--font-mono,'JetBrains Mono'),monospace;white-space:pre}
+.pillar-console-foot{display:flex;justify-content:space-between;gap:10px;margin-top:18px;color:#475569;font:8px var(--font-mono,'JetBrains Mono'),monospace;letter-spacing:.05em}.pillar-console-foot span:first-child{display:flex;align-items:center;gap:7px}.pillar-console-foot i{width:6px;height:6px;border-radius:50%;background:#10b981}
+.pillar-credit-grid{align-items:start}.pillar-feature-list{display:grid;gap:21px;margin:31px 0}.pillar-feature-list>div{display:flex;align-items:flex-start;gap:12px}.pillar-feature-list>div>b{display:grid;place-items:center;flex:0 0 21px;height:21px;border-radius:6px;background:rgba(16,185,129,.1);color:#10b981;font-size:11px}.pillar-feature-list strong,.pillar-feature-list small{display:block}.pillar-feature-list strong{color:#e2e8f0;font-size:12px}.pillar-feature-list small{margin-top:5px;color:#64748b;font-size:10px}
+.pillar-wallet-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.pillar-deduct{display:flex;align-items:center;gap:8px;padding:13px 15px;border:1px solid rgba(124,58,237,.55);border-radius:8px;background:linear-gradient(110deg,#7c3aed,#4338ca);color:white;font:700 10px var(--font-sans,'Inter'),sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}.pillar-deduct:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,58,237,.25)}.pillar-deduct:disabled{opacity:.5;cursor:not-allowed;transform:none}.pillar-deduct span{margin-left:4px}.pillar-reset{border:0;background:none;color:#94a3b8;font:11px var(--font-sans,'Inter'),sans-serif;cursor:pointer}.pillar-reset:hover{color:white}.pillar-demo-note{margin-top:17px;color:#64748b;font-size:10px}
+.pillar-wallet{min-width:0;padding:23px;border:1px solid var(--border-strong);border-radius:13px;background:linear-gradient(145deg,#10131c,#0b0e15);box-shadow:0 24px 60px rgba(0,0,0,.24)}.pillar-wallet-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.pillar-wallet-top strong{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.08em}.pillar-wallet-top strong i{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 10px #10b981}.pillar-wallet-top small{display:block;margin-top:7px;color:#64748b;font:8px var(--font-mono,'JetBrains Mono'),monospace}.pillar-wallet-top>b{padding:6px 8px;border:1px solid rgba(16,185,129,.2);border-radius:5px;background:rgba(16,185,129,.07);color:#34d399;font:8px var(--font-mono,'JetBrains Mono'),monospace}
+.pillar-balance{padding:27px 0 21px;border-bottom:1px solid var(--border-subtle)}.pillar-balance>small,.pillar-wallet-stats small{color:#64748b;font-size:8px;font-weight:700;letter-spacing:.1em}.pillar-balance>div{display:flex;align-items:baseline;gap:10px;margin:9px 0 16px}.pillar-balance>div strong{font-size:clamp(34px,4vw,44px);font-variant-numeric:tabular-nums;letter-spacing:-.06em}.pillar-balance>div span{color:#64748b;font:8px var(--font-mono,'JetBrains Mono'),monospace}.pillar-balance p{display:flex;justify-content:space-between;gap:8px;margin:0 0 9px;color:#64748b;font-size:9px}.pillar-balance p b{font-weight:500}.pillar-progress,.pillar-break-row>div{height:6px;overflow:hidden;border-radius:20px;background:#252b39}.pillar-progress i{display:block;width:58.5%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7c3aed,#3b82f6);box-shadow:0 0 13px rgba(124,58,237,.4);transition:width .45s}
+.pillar-wallet-stats{display:grid;grid-template-columns:1fr 1fr;padding:19px 0;border-bottom:1px solid var(--border-subtle)}.pillar-wallet-stats>div{display:flex;flex-direction:column;gap:6px}.pillar-wallet-stats>div+div{padding-left:20px;border-left:1px solid var(--border-subtle)}.pillar-wallet-stats strong{font-size:19px;font-variant-numeric:tabular-nums}.pillar-wallet-stats span{color:#64748b;font-size:9px}
+.pillar-breakdown{padding:20px 0;border-bottom:1px solid var(--border-subtle)}.pillar-subhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.pillar-subhead strong{font-size:11px}.pillar-subhead>small{color:#64748b;font:8px var(--font-mono,'JetBrains Mono'),monospace}.pillar-break-row{margin-top:14px}.pillar-break-row p{display:flex;align-items:center;gap:7px;margin:0 0 8px;color:#94a3b8;font-size:9px}.pillar-break-row p b{margin-left:auto;color:#e2e8f0;font:10px var(--font-mono,'JetBrains Mono'),monospace}.pillar-break-row p>i{width:7px;height:7px;border-radius:50%}.pillar-purple{background:#8b5cf6}.pillar-blue{background:#3b82f6}.pillar-green{background:#10b981}.pillar-break-row>div>i{display:block;width:100%;height:100%;border-radius:inherit;background:#8b5cf6;transition:width .45s}.pillar-break-row:nth-of-type(3)>div>i{background:#3b82f6}.pillar-break-row:nth-of-type(4)>div>i{background:#10b981}
+.pillar-ledger{padding-top:21px}.pillar-ledger-live{display:flex;align-items:center;gap:7px;color:#10b981!important}.pillar-table-scroll{overflow-x:auto}.pillar-ledger table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}.pillar-ledger th{padding:10px 5px;border-bottom:1px solid var(--border-subtle);color:#64748b;font-size:8px;letter-spacing:.07em}.pillar-ledger td{padding:12px 5px;border-bottom:1px solid rgba(255,255,255,.035);color:#94a3b8;font:9px var(--font-mono,'JetBrains Mono'),monospace}.pillar-ledger td:first-child{color:#a78bfa}.pillar-ledger td:nth-child(2){color:#cbd5e1}.pillar-ledger td:last-child{text-align:right;color:#f87171}.pillar-ledger-foot{display:flex;justify-content:space-between;gap:8px;margin-top:15px;color:#475569;font:8px var(--font-mono,'JetBrains Mono'),monospace;letter-spacing:.04em}
+@media(max-width:1000px){.pillar-tabs{justify-content:flex-start;width:100%}.pillar-grid{gap:30px;grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.pillar-section{padding:82px 18px}.pillar-header{margin-bottom:36px}.pillar-heading{font-size:clamp(35px,8vw,48px)}.pillar-tabs{margin-bottom:40px}.pillar-grid{grid-template-columns:1fr;gap:32px}.pillar-wallet{padding:18px}}
+@media(max-width:420px){.pillar-tab{padding:11px 12px;font-size:10px}.pillar-console-bar{padding:13px;font-size:8px}.pillar-console-content{padding:16px}.pillar-json{padding:12px;font-size:9px}.pillar-request-meta{gap:6px}.pillar-request-meta strong{font-size:8px}.pillar-ledger td{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.pillar-section *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<script>
+(() => {
+  'use strict';
+  const root = document.querySelector('#product');
+  if (!root || root.dataset.pillarReady === 'true') return;
+  root.dataset.pillarReady = 'true';
+
+  // Accessible five-tab switcher. Part 4 panels remain intentionally empty.
+  const tabs = [...root.querySelectorAll('[data-tab]')];
+  const panels = [...root.querySelectorAll('[data-panel]')];
+  function activate(name, focus = false) {
+    tabs.forEach(tab => {
+      const active = tab.dataset.tab === name;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active && focus) tab.focus();
+    });
+    panels.forEach(panel => {
+      const active = panel.dataset.panel === name;
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
+    });
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activate(tab.dataset.tab));
+    tab.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 :
+        (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      activate(tabs[next].dataset.tab, true);
+    });
+  });
+  activate('enforcement');
+
+  // Enforcement simulator: all failed checks are reported, with the first
+  // failed check determining the HTTP response (credits=402, policy=403).
+  const rules = {
+    credits: root.querySelector('[data-rule="credits"]'),
+    model: root.querySelector('[data-rule="model"]'),
+    budget: root.querySelector('[data-rule="budget"]')
+  };
+  const status = root.querySelector('[data-enforcement-status]');
+  const output = root.querySelector('[data-json-output]');
+  const reasons = {
+    credits: 'INSUFFICIENT_CREDITS',
+    model: 'MODEL_NOT_ENTITLED',
+    budget: 'TEAM_HARD_STOP_REACHED'
+  };
+  const labels = {credits:'credit_balance',model:'model_entitlement',budget:'team_monthly_budget'};
+  function renderEnforcement() {
+    const failures = Object.entries(rules).filter(([, input]) => !input.checked)
+      .map(([key]) => ({rule:labels[key],reason:reasons[key]}));
+    const allowed = failures.length === 0;
+    const first = failures[0];
+    const http = allowed ? 200 : first.rule === 'credit_balance' ? 402 : 403;
+    const latency = allowed ? 6.2 : 4.8;
+    const response = allowed ? {
+      status:'allowed',http_status:200,request_id:'req_8f29a1',model:'gpt-5.4',
+      decision:'ALLOW',
+      credits:{sufficient:true,overdraft:false},
+      entitlement:{model_access:true},budget:{within_limit:true},latency_ms:6.2
+    } : {
+      status:'blocked',http_status:http,request_id:'req_8f29a1',model:'gpt-5.4',
+      decision:'DENY',failures,reason:first.reason,latency_ms:4.8
+    };
+    status.classList.toggle('is-allowed',allowed);
+    status.classList.toggle('is-blocked',!allowed);
+    root.querySelector('[data-status-icon]').textContent = allowed ? '✓' : '×';
+    root.querySelector('[data-status-title]').textContent = allowed ? '200 OK' : http + ' ' + (http === 402 ? 'PAYMENT REQUIRED' : 'FORBIDDEN');
+    root.querySelector('[data-status-subtitle]').textContent = allowed ? 'REQUEST ALLOWED' : 'REQUEST BLOCKED';
+    root.querySelector('[data-status-latency]').textContent = latency.toFixed(1) + 'ms';
+    root.querySelector('[data-status-tags]').innerHTML = allowed
+      ? '<span>✓ ZERO OVERDRAFT</span><span>ATOMIC DECISION</span>'
+      : '<span>× EXECUTION DENIED</span><span>NO MODEL EXECUTION</span>';
+    output.textContent = JSON.stringify(response,null,2);
+  }
+  Object.values(rules).forEach(input => input.addEventListener('change',renderEnforcement));
+  renderEnforcement();
+
+  // Wallet simulation. The displayed ledger is a demo projection, not a
+  // production accounting ledger or a real immutable backend.
+  const initial = {balance:20000,spend:14166,ai:7440,transactions:1284};
+  const state = {...initial};
+  const seedLedger = [
+    {id:'evt_9f2a',description:'gpt-5.4 inference',amount:240},
+    {id:'evt_9f29',description:'gpt-5.4 inference',amount:180},
+    {id:'evt_9f28',description:'Template generation',amount:125},
+    {id:'evt_9f27',description:'Analytics query',amount:86}
+  ];
+  let ledger = seedLedger.map(row=>({...row}));
+  let sequence = 0;
+  const format = value => value.toLocaleString('en-US');
+  const $ = selector => root.querySelector(selector);
+  const ledgerBody = $('[data-ledger]');
+  const deduct = $('[data-deduct]');
+  function renderWallet() {
+    $('[data-balance]').textContent = format(state.balance);
+    $('[data-spend]').textContent = format(state.spend);
+    $('[data-ai-compute]').textContent = format(state.ai);
+    $('[data-transactions]').textContent = format(state.transactions);
+    const remaining = state.balance / initial.balance * 100;
+    $('[data-balance-percent]').textContent = remaining.toFixed(1) + '% remaining';
+    $('[data-progress]').style.width = remaining + '%';
+    $('[data-ai-bar]').style.width = Math.min(100,state.ai / initial.ai * 100) + '%';
+    ledgerBody.replaceChildren();
+    ledger.slice(0,4).forEach(entry => {
+      const row = document.createElement('tr');
+      [entry.id,entry.description,'−'+format(entry.amount)].forEach(value => {
+        const cell = document.createElement('td');
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      ledgerBody.appendChild(row);
+    });
+    deduct.disabled = state.balance < 500;
+  }
+  deduct.addEventListener('click', () => {
+    if (state.balance < 500) return;
+    state.balance -= 500;
+    state.spend += 500;
+    state.ai += 500;
+    state.transactions += 1;
+    sequence += 1;
+    ledger.unshift({
+      id: sequence === 1 ? 'evt_9f2a...' : 'evt_9f2a+' + sequence,
+      description:'gpt-5.4 inference',
+      amount:500,
+      timestamp:new Date().toISOString()
+    });
+    renderWallet();
+  });
+  $('[data-reset]').addEventListener('click', () => {
+    Object.assign(state,initial);
+    ledger = seedLedger.map(row=>({...row}));
+    sequence = 0;
+    renderWallet();
+  });
+  renderWallet();
+})();
+</script>
